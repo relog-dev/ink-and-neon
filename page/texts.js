@@ -16,6 +16,6 @@ const FRENCH = {
  "With headphones": "Au casque",
  "The music tells you when to dash. A cable is better than Bluetooth, which delays the sound.": "La musique te dit quand esquiver. Préfère un casque à fil : le Bluetooth retarde le son.",
  "Flashing lights": "Lumières clignotantes",
- "The third level flashes to the beat. \"Reduce flashes\", in the settings, softens it.": "Le troisième niveau clignote en rythme. « Réduire les flashs », dans les réglages, l’adoucit.",
+ "The neon levels, in the second half of the game, flash to the beat. \"Reduce flashes\", in the settings, softens them.": "Les niveaux néon, dans la seconde moitié du jeu, clignotent en rythme. « Réduire les flashs », dans les réglages, les adoucit.",
  "This browser, or this address, lacks:": "Il manque à ce navigateur, ou à cette adresse :"
 };

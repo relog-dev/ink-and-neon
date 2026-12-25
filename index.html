@@ -116,7 +116,7 @@ dd { margin: 0; text-align: right; }
 		</section>
 		<section class="sheet on-neon">
 			<h2 data-text>Flashing lights</h2>
-			<p data-text>The third level flashes to the beat. "Reduce flashes", in the settings, softens it.</p>
+			<p data-text>The neon levels, in the second half of the game, flash to the beat. "Reduce flashes", in the settings, softens them.</p>
 		</section>
 	</div>
 	<span id="lacks" data-text hidden>This browser, or this address, lacks:</span>
@@ -125,7 +125,7 @@ dd { margin: 0; text-align: right; }
 <script src="index.js"></script>
 <script>
 // The game starts on a click: browsers keep the sound off until the player does something on the page.
-const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":27231296,"index.wasm":38820072},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":27682248,"index.wasm":38820072},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const [cover, play, loading, bar, fill, percent, failure, lacks] =
 	['cover', 'play', 'loading', 'bar', 'fill', 'percent', 'failure', 'lacks'].map((id) => document.getElementById(id));
 const texts = [...document.querySelectorAll('[data-text]')].map((element) => [element, element.textContent]);
