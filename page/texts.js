@@ -1,0 +1,21 @@
+const FRENCH = {
+ "Play": "Jouer",
+ "Loading": "Chargement",
+ "A keyboard or a gamepad is needed to play": "Il faut un clavier ou une manette pour jouer",
+ "Keyboard": "Clavier",
+ "Move": "Bouger",
+ "Arrows": "Flèches",
+ "Dash": "Esquiver",
+ "Space": "Espace",
+ "Slow down": "Ralentir",
+ "Shift": "Maj",
+ "Pause": "Pause",
+ "Esc": "Échap",
+ "Gamepad": "Manette",
+ "Left stick": "Stick gauche",
+ "With headphones": "Au casque",
+ "The music tells you when to dash. A cable is better than Bluetooth, which delays the sound.": "La musique te dit quand esquiver. Préfère un casque à fil : le Bluetooth retarde le son.",
+ "Flashing lights": "Lumières clignotantes",
+ "The third level flashes to the beat. \"Reduce flashes\", in the settings, softens it.": "Le troisième niveau clignote en rythme. « Réduire les flashs », dans les réglages, l’adoucit.",
+ "This browser, or this address, lacks:": "Il manque à ce navigateur, ou à cette adresse :"
+};
