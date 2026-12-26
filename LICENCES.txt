@@ -2341,3 +2341,18 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+=== Music
+
+"Lotus Pond" by BiteMe Games, https://bitemegames.itch.io/chinese-game-music
+  Licence: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
+  Changes: shortened, levelled, cut into bars, and played in an order that follows the fight.
+"Shenyang" by Kevin MacLeod (incompetech.com), https://incompetech.com/music/royalty-free/
+  Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  Changes: shortened, levelled, cut into bars, and played in an order that follows the fight.
+"Cyberpunk Moonlight Sonata" by Joth, after Ludwig van Beethoven, https://opengameart.org/content/cyberpunk-moonlight-sonata
+  Licence: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
+  Changes: shortened, levelled, cut into bars, and played in an order that follows the fight.
+"A Night of Dizzy Spells" by Eric Skiff (ericskiff.com), https://ericskiff.com/music/
+  Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  Changes: shortened, levelled, tempo made exact, cut into bars, and played in an order that follows the fight.

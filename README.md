@@ -6,5 +6,5 @@ Prototype of a musical bullet hell: you fight in time with the music, through Ch
 
 The neon levels have flashing lights. "Reduce flashes", in the settings, softens them.
 
-This repository only holds the compiled web version. The game itself is not under a free licence. The engine (Godot) and the fonts
-have their own licences: see [LICENCES.txt](LICENCES.txt).
+This repository only holds the compiled web version. The game itself is not under a free licence. The engine (Godot), the fonts and
+the music (four free pieces, by BiteMe Games, Kevin MacLeod, Joth and Eric Skiff) have their own licences: see [LICENCES.txt](LICENCES.txt).
