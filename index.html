@@ -2,7 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- On the home screen of a phone or a tablet, the game opens without the bars of the browser. -->
+<link rel="manifest" href="page/manifest.json">
+<link rel="apple-touch-icon" href="page/icon_180.png">
+<link rel="icon" href="page/icon_180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Ink &amp; Neon</title>
 <style>
 /* The pictures and the fonts come from the game: tools/visual/start_page.py. Nothing is loaded from another site. */
@@ -11,16 +18,21 @@
 @font-face { font-family: "Text"; src: url(page/text.woff); }
 :root { --ink: #1f1b18; --paper: #efe6d2; --red: #b02a18; --light: #dcecff; --yellow: #e6ff24; --night: #02030a; --blue: #3d6bff; }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; overflow: hidden; background: #0f0e0d; }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: #0f0e0d; }
+/* A finger that stays on the game neither selects nor magnifies anything. */
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+/* Measures what a notch or rounded corners hide: see screenShape. */
+#edges { position: fixed; visibility: hidden; pointer-events: none;
+	padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 #canvas { display: block; outline: none; touch-action: none; }
 [hidden] { display: none !important; }
 
 #cover { position: fixed; inset: 0; overflow: auto; background: var(--night) url(page/wide.webp) center / cover;
 	color: var(--ink); font: clamp(17px, 2.1vh, 26px)/1.4 "Text", system-ui, sans-serif; }
-#page { position: relative; min-height: 100%; padding: 3vh 4vw; display: flex; flex-direction: column; align-items: center;
+#page { position: relative; min-height: 100%; padding: max(3vh, env(safe-area-inset-top)) max(4vw, env(safe-area-inset-right)) max(3vh, env(safe-area-inset-bottom)) max(4vw, env(safe-area-inset-left)); display: flex; flex-direction: column; align-items: center;
 	justify-content: flex-end; gap: 3.2vh; }
 
-#languages { position: absolute; top: 2.4vh; right: 2.4vh; display: flex; }
+#languages { position: absolute; top: max(2.4vh, env(safe-area-inset-top)); right: max(2.4vh, env(safe-area-inset-right)); display: flex; }
 #languages button { min-width: 3.2em; padding: .35em .7em; color: var(--light); background: rgb(2 3 10 / .82); border: 2px solid var(--blue); }
 #languages button + button { border-left: 0; }
 #languages [aria-pressed=true] { color: var(--night); background: var(--yellow); border-color: var(--yellow); }
@@ -57,25 +69,34 @@ h2 { margin: 0 0 .2em; font-size: 1.15em; font-weight: 400; color: var(--red); }
 dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .05em 1.2em; }
 dd { margin: 0; text-align: right; }
 .sheet p { margin: 0; }
-#touch { display: none; }
+.by-touch { display: none; }
 
 /* Higher than wide: ink above, neon below. */
 @media (max-aspect-ratio: 1/1) {
 	#cover { background-image: url(page/tall.webp); }
-	#page { padding-top: 5.5em; gap: 2vh; }
+	#page { padding-top: calc(4.5em + env(safe-area-inset-top)); gap: 2vh; }
 	h1 { display: flex; justify-content: center; font-size: min(9vh, 15vw); }
 	.neon { padding: .16em .3em .2em; background: var(--night); }
 	#help { grid-template-columns: 1fr; }
 	.sheet.on-ink, .sheet.on-neon { justify-self: center; width: min(100%, 30em); }
 }
-@media (hover: none) and (pointer: coarse) {
-	#touch { display: block; margin: 0; padding: .4em 1em; color: var(--paper); background: var(--red); }
+@media (pointer: coarse) {
+	.by-keys { display: none; }
+	.by-touch { display: block; }
+	#languages button { min-height: 44px; min-width: 52px; }
+}
+/* A phone held sideways: the title and the button first, the help below. */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+	#page { justify-content: flex-start; gap: 14px; }
+	h1 { font-size: 25vh; margin-top: 11vh; }
+	#action { min-height: 4.2em; }
 }
 </style>
 
 </head>
 <body>
 <canvas id="canvas"></canvas>
+<div id="edges"></div>
 <div id="cover"><main id="page">
 	<div id="languages" role="group" aria-label="Langue / Language">
 		<button data-language="fr" lang="fr" title="Français">FR</button><button data-language="en" lang="en" title="English">EN</button>
@@ -90,9 +111,20 @@ dd { margin: 0; text-align: right; }
 		<p id="failure" role="alert" hidden></p>
 		<noscript>The game needs JavaScript.</noscript>
 	</div>
-	<p id="touch" data-text>A keyboard or a gamepad is needed to play</p>
 	<div id="help">
-		<section class="sheet on-ink">
+		<section class="sheet on-ink by-touch">
+			<h2 data-text>With your fingers</h2>
+			<dl>
+				<dt data-text>Move</dt><dd data-text>Slide a finger, anywhere</dd>
+				<dt data-text>Dash</dt><dd data-text>Any other finger</dd>
+				<dt data-text>Pause</dt><dd data-text>Button at the top</dd>
+			</dl>
+		</section>
+		<section class="sheet on-neon by-touch" id="install" hidden>
+			<h2 data-text>Full screen</h2>
+			<p data-text>Share button, then "Add to Home Screen". Do it before you play: each icon keeps its own progress.</p>
+		</section>
+		<section class="sheet on-ink by-keys">
 			<h2 data-text>Keyboard</h2>
 			<dl>
 				<dt data-text>Move</dt><dd data-text>Arrows</dd>
@@ -101,7 +133,7 @@ dd { margin: 0; text-align: right; }
 				<dt data-text>Pause</dt><dd data-text>Esc</dd>
 			</dl>
 		</section>
-		<section class="sheet on-neon">
+		<section class="sheet on-neon by-keys">
 			<h2 data-text>Gamepad</h2>
 			<dl>
 				<dt data-text>Move</dt><dd data-text>Left stick</dd>
@@ -116,7 +148,7 @@ dd { margin: 0; text-align: right; }
 		</section>
 		<section class="sheet on-neon">
 			<h2 data-text>Flashing lights</h2>
-			<p data-text>The neon levels, in the second half of the game, flash to the beat. "Reduce flashes", in the settings, softens them.</p>
+			<p data-text>The neon levels flash to the beat. "Reduce flashes", in the settings, softens them.</p>
 		</section>
 	</div>
 	<span id="lacks" data-text hidden>This browser, or this address, lacks:</span>
@@ -125,7 +157,7 @@ dd { margin: 0; text-align: right; }
 <script src="index.js"></script>
 <script>
 // The game starts on a click: browsers keep the sound off until the player does something on the page.
-const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":27682248,"index.wasm":38820072},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":41205336,"index.wasm":38820072},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const [cover, play, loading, bar, fill, percent, failure, lacks] =
 	['cover', 'play', 'loading', 'bar', 'fill', 'percent', 'failure', 'lacks'].map((id) => document.getElementById(id));
 const texts = [...document.querySelectorAll('[data-text]')].map((element) => [element, element.textContent]);
@@ -145,6 +177,35 @@ function remembered() {
 
 function remember(value) {
 	try { localStorage.setItem('ink-and-neon.language', value); } catch { /* Not remembered. */ }
+}
+
+// An iPad says that it is a Mac, but no Mac has a touch screen.
+const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const fingers = matchMedia('(pointer: coarse)').matches;
+document.getElementById('install').hidden = !apple || navigator.standalone === true;
+
+// Read by the game (game/src/view/screen_shape.gd): pixels in one point, played with fingers, hidden edges (left, top, right, bottom),
+// and whether the full screen can be offered. An iPhone has none, and an iPad leaves it when a finger slides down, as the player does.
+function screenShape() {
+	const hidden = getComputedStyle(document.getElementById('edges'));
+	const edges = [hidden.paddingLeft, hidden.paddingTop, hidden.paddingRight, hidden.paddingBottom].map((side) => parseFloat(side) || 0);
+	return [devicePixelRatio, matchMedia('(pointer: coarse)').matches ? 1 : 0, ...edges, !apple && document.fullscreenEnabled ? 1 : 0];
+}
+
+// Read by the game when a finger leaves. This listener comes before the one of the engine.
+let lost = false;
+function touchWasLost() { const was = lost; lost = false; return was; }
+document.getElementById('canvas').addEventListener('touchcancel', () => { lost = true; }, { passive: true });
+document.getElementById('canvas').addEventListener('touchstart', () => { lost = false; }, { passive: true });
+
+// Phones and tablets put the game aside for a call, another application or their lock: it then waits, and its sound comes back.
+const contexts = [];
+if ((apple || fingers) && window.AudioContext) {
+	window.AudioContext = class extends AudioContext { constructor(...options) { super(...options); contexts.push(this); } };
+	const canvas = document.getElementById('canvas');
+	const wake = () => contexts.forEach((context) => { if (context.state !== 'running' && context.state !== 'closed') context.resume().catch(() => {}); });
+	document.addEventListener('visibilitychange', () => { if (document.hidden) canvas.blur(); else { wake(); canvas.focus(); } });
+	['touchstart', 'touchend'].forEach((name) => canvas.addEventListener(name, wake, { passive: true }));
 }
 
 // The same choice as in the settings of the game, which writes it here too.
@@ -189,8 +250,10 @@ play.addEventListener('click', () => {
 	let options = [];
 	try { options = decodeURIComponent(location.hash.slice(1)).split('&').filter(Boolean); } catch { /* Not an option. */ }
 	// The engine does not report a file that it could not download.
-	const lost = (event) => fail(String(event.reason && event.reason.message || event.reason));
-	addEventListener('unhandledrejection', lost);
+	const undelivered = (event) => fail(String(event.reason && event.reason.message || event.reason));
+	addEventListener('unhandledrejection', undelivered);
+	// Otherwise the side switch of an iPhone also silences the music.
+	try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* Not on this browser. */ }
 	play.hidden = true;
 	loading.hidden = false;
 	choices.forEach((button) => { button.disabled = true; });
@@ -204,7 +267,7 @@ play.addEventListener('click', () => {
 				bar.setAttribute('aria-valuenow', done);
 			}
 		},
-	}).then(() => { cover.hidden = true; removeEventListener('unhandledrejection', lost); }, (error) => fail(String(error && error.message || error)));
+	}).then(() => { cover.hidden = true; removeEventListener('unhandledrejection', undelivered); }, (error) => fail(String(error && error.message || error)));
 });
 </script>
 </body>

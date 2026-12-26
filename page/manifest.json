@@ -1,0 +1,13 @@
+{
+	"name": "Ink & Neon",
+	"short_name": "Ink & Neon",
+	"start_url": "../index.html",
+	"scope": "../",
+	"display": "fullscreen",
+	"background_color": "#02030a",
+	"theme_color": "#02030a",
+	"icons": [
+		{ "src": "icon_180.png", "sizes": "180x180", "type": "image/png" },
+		{ "src": "icon_512.png", "sizes": "512x512", "type": "image/png" }
+	]
+}
